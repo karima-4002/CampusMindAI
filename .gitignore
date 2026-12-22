@@ -25,3 +25,4 @@ results.jtl
 jmeter-report/
 api.log
 release/
+.DS_Store

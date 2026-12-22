@@ -94,10 +94,19 @@ async def upload_document(
             detail="Invalid PDF file header.",
         )
 
-    upload_dir = Path(settings.UPLOAD_DIR)
+    upload_dir = Path(settings.UPLOAD_DIR).resolve()
     upload_dir.mkdir(parents=True, exist_ok=True)
-    stored_filename = f"{uuid.uuid4().hex}_{original_name}"
-    file_path = upload_dir / stored_filename
+    # Nom de stockage 100 % généré côté serveur (aucune partie du nom fourni par
+    # l'utilisateur) : empêche toute traversée de chemin. Le nom d'origine reste
+    # conservé uniquement en base pour l'affichage.
+    safe_ext = ".pdf" if ext == ".pdf" else ".txt"
+    stored_filename = f"{uuid.uuid4().hex}{safe_ext}"
+    file_path = (upload_dir / stored_filename).resolve()
+    if file_path.parent != upload_dir:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid upload path.",
+        )
     file_path.write_bytes(content)
 
     document = Document(

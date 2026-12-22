@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 480
 
     # Database (XAMPP MySQL via PyMySQL)
-    DATABASE_URL: str = "mysql+pymysql://root:@localhost:3306/smart_university"
+    DATABASE_URL: str = "mysql+pymysql://root:change-me@localhost:3306/smart_university"
 
     # Storage paths
     UPLOAD_DIR: str = str(BASE_DIR / "data" / "uploads")
