@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | CampusMind AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT PANEL -->
+
+    <div class="left-panel">
+
+        <div class="overlay">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo">
+
+            <h1>CampusMind AI</h1>
+
+            <h3>Smart University Assistant</h3>
+
+            <p>
+
+                Create your account to access AI Assistant,
+                Timetable, Notices, Assignments, Complaints
+                and all smart university services.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="right-panel">
+
+        <div class="register-box">
+
+            <h2>Create Account</h2>
+
+            <p>Register as a Student</p>
+
+            <form action="/register" method="POST">
+
+                <div class="row">
+
+                    <div class="input-box">
+
+                        <label>Full Name</label>
+
+                        <input
+                            type="text"
+                            name="fullname"
+                            placeholder="Enter Full Name"
+                            required>
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Student ID</label>
+
+                        <input
+                            type="text"
+                            name="student_id"
+                            placeholder="Enter Student ID"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="input-box">
+
+                        <label>University Email</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter University Email"
+                            required>
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Phone Number</label>
+
+                        <input
+                            type="text"
+                            name="phone"
+                            placeholder="03XXXXXXXXX"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="input-box">
+
+                        <label>Department</label>
+
+                        <select name="department" required>
+
+                            <option value="">Select Department</option>
+
+                            <option>Computer Science</option>
+
+                            <option>Software Engineering</option>
+
+                            <option>Information Technology</option>
+
+                            <option>Artificial Intelligence</option>
+
+                            <option>Cyber Security</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Semester</label>
+
+                        <select name="semester" required>
+
+                            <option value="">Select Semester</option>
+
+                            <option>1st Semester</option>
+
+                            <option>2nd Semester</option>
+
+                            <option>3rd Semester</option>
+
+                            <option>4th Semester</option>
+
+                            <option>5th Semester</option>
+
+                            <option>6th Semester</option>
+
+                            <option>7th Semester</option>
+
+                            <option>8th Semester</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="input-box">
+
+                        <label>Password</label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Create Password"
+                            required>
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Confirm Password</label>
+
+                        <input
+                            type="password"
+                            name="confirm_password"
+                            placeholder="Confirm Password"
+                            required>
+
+                    </div>
+
+                </div>
+                                <div class="terms">
+
+                    <label>
+
+                        <input type="checkbox" required>
+
+                        I agree to the Terms & Conditions and Privacy Policy
+
+                    </label>
+
+                </div>
+
+                <button type="submit" class="register-btn">
+
+                    Create Account
+
+                </button>
+
+                <div class="divider">
+
+                    <span>OR</span>
+
+                </div>
+
+                <div class="social-register">
+
+                    <button type="button" class="google-btn">
+
+                        Continue with Google
+
+                    </button>
+
+                    <button type="button" class="microsoft-btn">
+
+                        Continue with Microsoft
+
+                    </button>
+
+                </div>
+
+                <div class="login-link">
+
+                    Already have an account?
+
+                    <a href="/login">
+
+                        Login Now
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <p>
+
+        © 2026 CampusMind AI | Smart University Assistant
+
+    </p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+
+</html>

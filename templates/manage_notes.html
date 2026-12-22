@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Notes | CampusMind AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/manage_notes.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo-box">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+
+            <h2>CampusMind AI</h2>
+
+            <p>Administrator Panel</p>
+
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="/admin/dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="/admin/notes">
+                    <i class="fas fa-book"></i>
+                    Manage Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/notices">
+                    <i class="fas fa-bullhorn"></i>
+                    Manage Notices
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>📚 Manage Notes</h1>
+
+        </div>
+
+        <!-- Upload Notes Form -->
+
+        <div class="form-card">
+
+            <h2>Upload New Notes</h2>
+
+            <form action="/admin/notes"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="form-group">
+
+                    <label>Subject</label>
+
+                    <input
+                        type="text"
+                        name="subject"
+                        placeholder="Enter Subject Name"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Semester</label>
+
+                    <input
+                        type="text"
+                        name="semester"
+                        placeholder="Enter Semester"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Title</label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Enter Notes Title"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Select PDF File</label>
+
+                    <input
+                        type="file"
+                        name="file"
+                        accept=".pdf"
+                        required>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+
+                    <i class="fas fa-upload"></i>
+
+                    Upload Notes
+
+                </button>
+
+            </form>
+
+        </div>
+                <!-- Notes List -->
+
+        <div class="notice-list">
+
+            <h2>Uploaded Notes</h2>
+
+            {% if notes %}
+
+                {% for note in notes %}
+
+                <div class="notice-card">
+
+                    <div class="notice-content">
+
+                        <h3>{{ note.title }}</h3>
+
+                        <p>
+
+                            <strong>Subject:</strong> {{ note.subject }}
+
+                            <br>
+
+                            <strong>Semester:</strong> {{ note.semester }}
+
+                            <br>
+
+                            <strong>Uploaded By:</strong> {{ note.uploaded_by }}
+
+                            <br>
+
+                            <strong>Date:</strong> {{ note.uploaded_at }}
+
+                        </p>
+
+                    </div>
+
+                    <div class="notice-actions">
+
+                        <a href="{{ url_for('static', filename='uploads/notes/' + note.file_name) }}"
+                           target="_blank"
+                           class="submit-btn">
+
+                            <i class="fas fa-download"></i>
+
+                            Download
+
+                        </a>
+
+                        <a href="/admin/delete_note/{{ note.id }}"
+                           class="delete-btn"
+                           onclick="return confirm('Delete this note?')">
+
+                            <i class="fas fa-trash"></i>
+
+                            Delete
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="no-data">
+
+                    <p>No Notes Uploaded Yet.</p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+</body>
+
+</html>

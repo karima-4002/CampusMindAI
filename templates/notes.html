@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notes | CampusMind AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/notes.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo-box">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+
+            <h2>CampusMind AI</h2>
+
+            <p>Smart University Assistant</p>
+
+        </div>
+
+        <ul>
+
+            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+
+            <li><a href="/chatbot"><i class="fas fa-robot"></i> AI Assistant</a></li>
+
+            <li><a href="/timetable"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+
+            <li><a href="/notices"><i class="fas fa-bullhorn"></i> Notice Board</a></li>
+
+            <li><a href="/complaint"><i class="fas fa-file-signature"></i> Complaint</a></li>
+
+            <li class="active"><a href="/notes"><i class="fas fa-book"></i> Notes</a></li>
+
+            <li><a href="/assignments"><i class="fas fa-folder-open"></i> Assignments</a></li>
+
+            <li><a href="/profile"><i class="fas fa-user"></i> Profile</a></li>
+
+            <li><a href="/settings"><i class="fas fa-cog"></i> Settings</a></li>
+
+            <li><a href="/"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>📚 Study Notes</h1>
+
+            <a href="/dashboard" class="back-btn">← Dashboard</a>
+
+        </div>
+
+        <!-- Search Box -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search notes by subject...">
+
+            <button>
+
+                <i class="fas fa-search"></i>
+
+            </button>
+
+        </div>
+
+        <!-- Notes Grid -->
+
+        <div class="notes-grid">
+            {% if notes %}
+
+    {% for note in notes %}
+
+    <div class="note-card">
+
+        <div class="icon">
+            <i class="fas fa-book"></i>
+        </div>
+
+        <h3>{{ note.title }}</h3>
+
+        <p><strong>Subject:</strong> {{ note.subject }}</p>
+
+        <p><strong>Semester:</strong> {{ note.semester }}</p>
+
+        <p><strong>Uploaded By:</strong> {{ note.uploaded_by }}</p>
+
+        <div class="buttons">
+
+            <a href="{{ url_for('static', filename='uploads/notes/' + note.file_name) }}"
+               target="_blank"
+               class="view-btn">
+
+                <i class="fas fa-eye"></i>
+                View
+
+            </a>
+
+            <a href="{{ url_for('static', filename='uploads/notes/' + note.file_name) }}"
+               download
+               class="download-btn">
+
+                <i class="fas fa-download"></i>
+                Download
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <h2>No Notes Available</h2>
+
+{% endif %}
+
+            <!-- Card 1 -->
+
+            
+                    
+        
+
+            
+
+            <!-- Card 2 -->
+
+            <div class="note-card">
+
+                <div class="icon">
+
+                    <i class="fas fa-brain"></i>
+
+                </div>
+
+                <h3>Artificial Intelligence</h3>
+
+                <p>
+
+                    AI concepts, machine learning basics and lecture slides.
+
+                </p>
+
+                <div class="buttons">
+
+                    <button class="view-btn">
+
+                        <i class="fas fa-eye"></i>
+                        View
+
+                    </button>
+
+                    <button class="download-btn">
+
+                        <i class="fas fa-download"></i>
+                        Download
+
+                    </button>
+
+                </div>
+
+            </div>
+                        <!-- Card 3 -->
+
+            <div class="note-card">
+
+                <div class="icon">
+
+                    <i class="fas fa-database"></i>
+
+                </div>
+
+                <h3>Database Systems</h3>
+
+                <p>
+
+                    SQL, MySQL, ER diagrams and database design notes.
+
+                </p>
+
+                <div class="buttons">
+
+                    <button class="view-btn">
+
+                        <i class="fas fa-eye"></i>
+                        View
+
+                    </button>
+
+                    <button class="download-btn">
+
+                        <i class="fas fa-download"></i>
+                        Download
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Card 4 -->
+
+            <div class="note-card">
+
+                <div class="icon">
+
+                    <i class="fas fa-network-wired"></i>
+
+                </div>
+
+                <h3>Computer Networks</h3>
+
+                <p>
+
+                    Networking concepts, protocols and OSI model notes.
+
+                </p>
+
+                <div class="buttons">
+
+                    <button class="view-btn">
+
+                        <i class="fas fa-eye"></i>
+                        View
+
+                    </button>
+
+                    <button class="download-btn">
+
+                        <i class="fas fa-download"></i>
+                        Download
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Card 5 -->
+
+            <div class="note-card">
+
+                <div class="icon">
+
+                    <i class="fas fa-mobile-alt"></i>
+
+                </div>
+
+                <h3>Mobile Application Development</h3>
+
+                <p>
+
+                    Flutter, Android development and mobile app notes.
+
+                </p>
+
+                <div class="buttons">
+
+                    <button class="view-btn">
+
+                        <i class="fas fa-eye"></i>
+                        View
+
+                    </button>
+
+                    <button class="download-btn">
+
+                        <i class="fas fa-download"></i>
+                        Download
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Card 6 -->
+
+            <div class="note-card">
+
+                <div class="icon">
+
+                    <i class="fas fa-shield-alt"></i>
+
+                </div>
+
+                <h3>Cyber Security</h3>
+
+                <p>
+
+                    Security fundamentals, encryption and ethical hacking notes.
+
+                </p>
+
+                <div class="buttons">
+
+                    <button class="view-btn">
+
+                        <i class="fas fa-eye"></i>
+                        View
+
+                    </button>
+
+                    <button class="download-btn">
+
+                        <i class="fas fa-download"></i>
+                        Download
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function () {
+
+    let filter = searchInput.value.toLowerCase();
+
+    let cards = document.querySelectorAll(".note-card");
+
+    cards.forEach(function(card){
+
+        let title = card.querySelector("h3").innerText.toLowerCase();
+
+        if(title.includes(filter)){
+
+            card.style.display = "block";
+
+        }else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Complaints | CampusMind AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/manage_complaints.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="logo-box">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}">
+
+            <h2>CampusMind AI</h2>
+
+            <p>Administrator Panel</p>
+
+        </div>
+
+        <ul>
+
+            <li><a href="/admin/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+
+            <li class="active"><a href="/admin/complaints"><i class="fas fa-file-signature"></i> Complaints</a></li>
+
+            <li><a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+
+        </ul>
+
+    </aside>
+
+    <main class="main-content">
+
+        <h1>📋 Student Complaints</h1>
+
+        {% if complaints %}
+
+            {% for complaint in complaints %}
+
+            <div class="complaint-card">
+
+                <h3>{{ complaint.student_name }}</h3>
+
+                <p><b>Student ID:</b> {{ complaint.student_id }}</p>
+
+                <p><b>Category:</b> {{ complaint.category }}</p>
+
+                <p><b>Priority:</b> {{ complaint.priority }}</p>
+
+                <p>{{ complaint.complaint }}</p>
+
+                <small>{{ complaint.created_at }}</small>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <h3>No complaints found.</h3>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | CampusMind AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo-section">
+
+        <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo">
+
+        <h2>CampusMind AI</h2>
+
+        <p>Smart University Assistant</p>
+
+    </div>
+
+    <ul>
+
+        <li class="active">
+            <a href="/dashboard">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="/chatbot">
+                <i class="fas fa-robot"></i>
+                AI Assistant
+            </a>
+        </li>
+
+        <li>
+            <a href="/timetable">
+                <i class="fas fa-calendar-alt"></i>
+                Timetable
+            </a>
+        </li>
+
+        <li>
+            <a href="/notices">
+                <i class="fas fa-bullhorn"></i>
+                Notice Board
+            </a>
+        </li>
+
+        <li>
+            <a href="/complaint">
+                <i class="fas fa-file-signature"></i>
+                Complaint
+            </a>
+        </li>
+
+        <li>
+            <a href="/notes">
+                <i class="fas fa-book"></i>
+                Notes
+            </a>
+        </li>
+
+        <li>
+            <a href="/assignments">
+                <i class="fas fa-folder-open"></i>
+                Assignments
+            </a>
+        </li>
+
+        <li>
+            <a href="/profile">
+                <i class="fas fa-user"></i>
+                Profile
+            </a>
+        </li>
+
+        <li>
+            <a href="/settings">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+        </li>
+
+        <li>
+            <a href="/">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+
+        <div class="search-box">
+
+            <input type="text" placeholder="Search...">
+
+            <i class="fas fa-search"></i>
+
+        </div>
+
+        <div class="top-icons">
+
+            <i class="fas fa-bell"></i>
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" class="profile">
+
+        </div>
+
+    </div>
+
+    <div class="welcome-card">
+
+        <div>
+
+            <h1>Welcome 👋</h1>
+
+            <h2>CampusMind AI Dashboard</h2>
+
+            <p>
+
+                Manage your timetable, notices, AI assistant,
+                assignments and university services from one place.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="cards">
+                <!-- Card 1 -->
+        <div class="card">
+            <i class="fas fa-robot"></i>
+            <h3>AI Assistant</h3>
+            <p>Ask AI about university rules, courses and study help.</p>
+            <a href="/chatbot" class="card-btn">Open</a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>Timetable</h3>
+            <p>Check your weekly class schedule anytime.</p>
+            <a href="/timetable" class="card-btn">View</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <i class="fas fa-bullhorn"></i>
+            <h3>Notice Board</h3>
+            <p>Read the latest university announcements.</p>
+            <a href="/notices" class="card-btn">Open</a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+            <i class="fas fa-file-signature"></i>
+            <h3>Complaint</h3>
+            <p>Submit and track your complaints online.</p>
+            <a href="/complaint" class="card-btn">Open</a>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+            <i class="fas fa-book"></i>
+            <h3>Notes</h3>
+            <p>Download lecture notes and study material.</p>
+            <a href="/notes" class="card-btn">View</a>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card">
+            <i class="fas fa-folder-open"></i>
+            <h3>Assignments</h3>
+            <p>View and submit course assignments.</p>
+            <a href="/assignments" class="card-btn">Open</a>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="card">
+            <i class="fas fa-user"></i>
+            <h3>Profile</h3>
+            <p>Update your personal information and profile.</p>
+            <a href="/profile" class="card-btn">View</a>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="card">
+            <i class="fas fa-cog"></i>
+            <h3>Settings</h3>
+            <p>Manage your account preferences and settings.</p>
+            <a href="/settings" class="card-btn">Open</a>
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="statistics">
+
+        <div class="stat-box">
+            <h2>08</h2>
+            <p>Total Modules</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>12</h2>
+            <p>New Notices</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>05</h2>
+            <p>Assignments</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>24/7</h2>
+            <p>AI Support</p>
+        </div>
+
+    </div>
+
+    <!-- Latest Notices -->
+
+    <div class="notice-section">
+
+        <h2>Latest Notices</h2>
+
+        <div class="notice">
+
+            📢 Mid Term Examination Schedule will be announced next week.
+
+        </div>
+
+        <div class="notice">
+
+            📢 AI Workshop registration is now open.
+
+        </div>
+
+        <div class="notice">
+
+            📢 Semester project submission deadline: 30 July.
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

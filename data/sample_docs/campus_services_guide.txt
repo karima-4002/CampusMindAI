@@ -1,0 +1,21 @@
+UNIVERSITY CAMPUS SERVICES & STUDENT SUPPORT DIRECTORY
+======================================================
+
+1. Central University Library:
+- Regular Hours: Monday to Friday 8:00 AM - 10:00 PM; Saturday 9:00 AM - 6:00 PM.
+- Extended Exam Weeks: Open 24 hours with a valid Student ID card.
+- Borrowing Limit: Undergraduate students may borrow up to 6 books for 14 days.
+- Digital Access: IEEE Xplore, SpringerLink, and ACM Digital Library are available on campus Wi-Fi and via the university VPN.
+
+2. IT Helpdesk & Student Portal Support:
+- Location: Innovation Building, Ground Floor, Room G-12.
+- Email: ithelpdesk@university.edu | Phone Ext: 4400.
+- Services: University email password resets, campus Eduroam Wi-Fi setup, and software licensing (Microsoft 365, MATLAB, JetBrains).
+
+3. Campus Health & Wellness Clinic:
+- Location: Student Union Annex, Wing B.
+- Hours: Monday to Friday 8:30 AM - 5:00 PM (24/7 emergency nurse line ext. 9110).
+- Free primary consultations and confidential academic counseling are included in the Student Services fee.
+
+4. Campus Shuttle Service:
+- Operates every 20 minutes between North Hostel Gate, Main Academic Quadrangle, Engineering Complex, and City Metro Station from 7:00 AM to 9:30 PM on weekdays.

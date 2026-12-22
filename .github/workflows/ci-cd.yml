@@ -1,0 +1,217 @@
+name: CampusMind AI CI-CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: campusmind-production
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.13"
+  # Environnement isolé pour CI : pas de MySQL, pas de clé Gemini (LLM mocké dans conftest.py)
+  DATABASE_URL: sqlite:///./ci_test.db
+  SECRET_KEY: ci-only-secret-key
+  EMBEDDING_PROVIDER: local
+  GEMINI_API_KEY: ""
+
+jobs:
+  # JOB 1 : qualité du code
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install ruff black
+      - name: Ruff
+        run: ruff check .
+      - name: Black
+        run: black --check .
+
+  # JOB 2 : tests unitaires + RAG end-to-end (LLM simulé)
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: mysql+pymysql://root:root@127.0.0.1:3306/smart_university
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Cache embedding model (all-MiniLM-L6-v2)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/chroma
+          key: minilm-l6-v2-onnx
+      - run: pip install -r requirements-dev.txt
+      - name: Pytest
+        run: |
+          python -m pytest -v \
+            --cov=backend --cov-report=xml \
+            --junitxml=pytest-report.xml
+      - name: Save test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            coverage.xml
+            pytest-report.xml
+
+  # JOB 3 : SonarQube
+  sonarqube:
+    needs: [quality, tests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-reports
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+  # JOB 4 : ENTRAÎNEMENT CONTINU (CT) - comparaison/validation des configs RAG avec MLflow
+  training:
+    needs: sonarqube
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Cache embedding model (all-MiniLM-L6-v2)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/chroma
+          key: minilm-l6-v2-onnx
+      - run: pip install -r requirements-dev.txt
+      - name: Compare and validate RAG configurations
+        run: python scripts/ct_rag_validation.py
+      - name: Save validated RAG config
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-config
+          path: rag_config.json
+      - name: Save MLflow reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlflow-reports
+          path: |
+            mlflow.db
+            mlruns/
+            ct-report-*.xml
+
+  # JOB 5 : tests de performance JMeter sur le vrai backend
+  performance:
+    needs: training
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Cache embedding model (all-MiniLM-L6-v2)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/chroma
+          key: minilm-l6-v2-onnx
+      - run: pip install -r requirements-backend.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install JMeter
+        run: |
+          curl -fSL https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz -o jmeter.tgz
+          tar -xzf jmeter.tgz
+      - name: Start FastAPI
+        run: |
+          nohup python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 > api.log 2>&1 &
+          for i in {1..60}; do
+            if curl -fs http://127.0.0.1:8000/api/health; then exit 0; fi
+            sleep 2
+          done
+          cat api.log
+          exit 1
+      - name: Execute JMeter
+        run: |
+          apache-jmeter-5.6.3/bin/jmeter -n -t performance/test.jmx \
+            -l results.jtl -e -o jmeter-report
+      - name: Validate performance
+        run: python performance/check_results.py
+      - name: Save performance reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-reports
+          path: |
+            results.jtl
+            jmeter-report/
+            api.log
+      - name: Download validated RAG config
+        uses: actions/download-artifact@v4
+        with:
+          name: rag-config
+      - name: Prepare application package
+        run: |
+          mkdir release
+          cp rag_config.json release/
+          cp -r backend release/
+          cp requirements-backend.txt release/requirements.txt
+      - name: Save application package
+        uses: actions/upload-artifact@v4
+        with:
+          name: application
+          path: release/
+
+  # JOB 6 : déploiement Azure App Service
+  deploy:
+    needs: performance
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Download validated application
+        uses: actions/download-artifact@v4
+        with:
+          name: application
+          path: release
+      - name: Deploy to Azure
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: release
+      - name: Smoke tests
+        env:
+          APP_URL: ${{ vars.AZURE_WEBAPP_URL }}
+        run: |
+          curl --fail --retry 12 --retry-all-errors --retry-delay 10 "$APP_URL/api/health"
+          curl --fail "$APP_URL/metrics" > /dev/null
+          curl --fail "$APP_URL/"

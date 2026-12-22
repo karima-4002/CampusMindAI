@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Timetable | CampusMind AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/timetable.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo-box">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Logo">
+
+            <h2>CampusMind AI</h2>
+
+            <p>Smart University Assistant</p>
+
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="/dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/chatbot">
+                    <i class="fas fa-robot"></i>
+                    AI Assistant
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="/timetable">
+                    <i class="fas fa-calendar-alt"></i>
+                    Timetable
+                </a>
+            </li>
+
+            <li>
+                <a href="/notices">
+                    <i class="fas fa-bullhorn"></i>
+                    Notice Board
+                </a>
+            </li>
+
+            <li>
+                <a href="/complaint">
+                    <i class="fas fa-file-signature"></i>
+                    Complaint
+                </a>
+            </li>
+
+            <li>
+                <a href="/notes">
+                    <i class="fas fa-book"></i>
+                    Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="/assignments">
+                    <i class="fas fa-folder-open"></i>
+                    Assignments
+                </a>
+            </li>
+
+            <li>
+                <a href="/profile">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="/settings">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>📅 My Timetable</h1>
+
+            <p>Your department and semester timetable.</p>
+
+        </div>
+
+        <div class="assignment-grid">
+
+            {% if timetable %}
+                            {% for table in timetable %}
+
+                <div class="assignment-card">
+
+                    <div class="card-header">
+
+                        <i class="fas fa-calendar-alt"></i>
+
+                        <h2>{{ table.title }}</h2>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>
+                            <strong>Department:</strong>
+                            {{ table.department }}
+                        </p>
+
+                        <p>
+                            <strong>Semester:</strong>
+                            {{ table.semester }}
+                        </p>
+
+                        <p>
+                            <strong>Uploaded By:</strong>
+                            {{ table.uploaded_by }}
+                        </p>
+
+                        <p>
+                            <strong>Uploaded On:</strong>
+                            {{ table.uploaded_at }}
+                        </p>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a href="{{ url_for('static', filename='uploads/timetable/' + table.file_name) }}"
+                           class="download-btn"
+                           target="_blank">
+
+                            <i class="fas fa-download"></i>
+
+                            Download Timetable
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+                            {% else %}
+
+            <div class="no-data">
+
+                <i class="fas fa-calendar-times"></i>
+
+                <h2>No Timetable Available</h2>
+
+                <p>
+                    Your department or semester timetable has not been uploaded yet.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/timetable.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | CampusMind AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin_dashboard.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo-box">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="CampusMind AI">
+
+            <h2>CampusMind AI</h2>
+
+            <p>Administrator Panel</p>
+
+        </div>
+
+        <ul>
+
+            <li class="active">
+                <a href="/admin/dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/students">
+                    <i class="fas fa-user-graduate"></i>
+                    Students
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/notices">
+                    <i class="fas fa-bullhorn"></i>
+                    Notices
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/notes">
+                    <i class="fas fa-book"></i>
+                    Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/assignments">
+                    <i class="fas fa-folder-open"></i>
+                    Assignments
+                </a>
+            </li>
+            <li>
+    <a href="/admin/timetable">
+        <i class="fas fa-calendar-alt"></i>
+        Timetable
+    </a>
+</li>
+
+            <li>
+                <a href="/admin/complaints">
+                    <i class="fas fa-file-signature"></i>
+                    Complaints
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>Welcome, {{ session.admin_name }}</h1>
+
+                <p>CampusMind AI Administration Dashboard</p>
+
+            </div>
+
+        </div>
+
+        <!-- Dashboard Cards -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <i class="fas fa-user-graduate"></i>
+
+                <h2>{{ total_students }}</h2>
+
+                <p>Total Students</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fas fa-bullhorn"></i>
+
+                <h2>{{ total_notices }}</h2>
+
+                <p>Total Notices</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fas fa-book"></i>
+
+                <h2>{{ total_notes }}</h2>
+
+                <p>Total Notes</p>
+
+            </div>
+                        <div class="card">
+
+                <i class="fas fa-folder-open"></i>
+
+                <h2>{{ total_assignments }}</h2>
+
+                <p>Total Assignments</p>
+
+            </div>
+            <div class="card">
+
+    <i class="fas fa-calendar-alt"></i>
+
+    <h2>{{ total_timetable }}</h2>
+
+    <p>Total Timetables</p>
+
+</div>
+
+            <div class="card">
+
+                <i class="fas fa-file-signature"></i>
+
+                <h2>{{ total_complaints }}</h2>
+
+                <p>Total Complaints</p>
+
+            </div>
+
+        </div>
+
+        <!-- Recent Activity -->
+
+        <div class="table-container">
+
+            <h2>Recent Activities</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Activity</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>001</td>
+
+                        <td>New Student Registered</td>
+
+                        <td><span class="status success">Completed</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>002</td>
+
+                        <td>Complaint Submitted</td>
+
+                        <td><span class="status pending">Pending</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>003</td>
+
+                        <td>New Notice Added</td>
+
+                        <td><span class="status success">Completed</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>004</td>
+
+                        <td>Assignment Uploaded</td>
+
+                        <td><span class="status progress">In Progress</span></td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notice Board | CampusMind AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/notices.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo-box">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+
+            <h2>CampusMind AI</h2>
+
+            <p>Smart University Assistant</p>
+
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="/dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/chatbot">
+                    <i class="fas fa-robot"></i>
+                    AI Assistant
+                </a>
+            </li>
+
+            <li>
+                <a href="/timetable">
+                    <i class="fas fa-calendar-alt"></i>
+                    Timetable
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="/notices">
+                    <i class="fas fa-bullhorn"></i>
+                    Notice Board
+                </a>
+            </li>
+
+            <li>
+                <a href="/complaint">
+                    <i class="fas fa-file-signature"></i>
+                    Complaint
+                </a>
+            </li>
+
+            <li>
+                <a href="/notes">
+                    <i class="fas fa-book"></i>
+                    Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="/assignments">
+                    <i class="fas fa-folder-open"></i>
+                    Assignments
+                </a>
+            </li>
+
+            <li>
+                <a href="/profile">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="/settings">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </li>
+
+            <li>
+                <a href="/">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>📢 Notice Board</h1>
+
+            <p>Latest announcements, events and university updates.</p>
+
+        </div>
+
+        <div class="notice-container">
+                        {% if notices %}
+
+                {% for notice in notices %}
+
+                <div class="notice-card">
+
+                    {% if loop.first %}
+                        <span class="badge important">Latest</span>
+                    {% else %}
+                        <span class="badge new">Notice</span>
+                    {% endif %}
+
+                    <h2>{{ notice.title }}</h2>
+
+                    <p>
+                        {{ notice.description }}
+                    </p>
+
+                    <div class="notice-info">
+
+                        <span>
+                            <i class="fas fa-calendar"></i>
+                            {{ notice.created_at }}
+                        </span>
+
+                        <span>
+                            <i class="fas fa-user"></i>
+                            {{ notice.posted_by }}
+                        </span>
+
+                    </div>
+
+                    <button class="read-btn">
+                        Read More
+                    </button>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="notice-card">
+
+                    <span class="badge important">Notice</span>
+
+                    <h2>No Notices Available</h2>
+
+                    <p>
+                        There are currently no notices available.
+                        Please check again later.
+                    </p>
+
+                </div>
+
+            {% endif %}
+                    </div>
+
+    </main>
+
+</div>
+
+<script>
+
+const cards = document.querySelectorAll(".notice-card");
+
+cards.forEach(card => {
+
+    const btn = card.querySelector(".read-btn");
+
+    if(btn){
+
+        btn.addEventListener("click", function(){
+
+            const title = card.querySelector("h2").innerText;
+            const description = card.querySelector("p").innerText;
+
+            alert(title + "\n\n" + description);
+
+        });
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

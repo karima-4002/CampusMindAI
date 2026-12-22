@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Timetable | CampusMind AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/manage_timetable.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="logo-box">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}">
+
+            <h2>CampusMind AI</h2>
+
+            <p>Administrator Panel</p>
+
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="/admin/dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/notices">
+                    <i class="fas fa-bullhorn"></i>
+                    Manage Notices
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/notes">
+                    <i class="fas fa-book"></i>
+                    Manage Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/assignments">
+                    <i class="fas fa-file-alt"></i>
+                    Manage Assignments
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="/admin/timetable">
+                    <i class="fas fa-calendar-alt"></i>
+                    Manage Timetable
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>📅 Manage Timetable</h1>
+
+        </div>
+
+        <div class="form-card">
+
+            <h2>Upload Timetable</h2>
+
+            <form action="/admin/timetable"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="form-group">
+
+                    <label>Department</label>
+
+                    <input
+                        type="text"
+                        name="department"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Semester</label>
+
+                    <input
+                        type="text"
+                        name="semester"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Title</label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Select Timetable File</label>
+
+                    <input
+                        type="file"
+                        name="file"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        required>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+
+                    <i class="fas fa-upload"></i>
+
+                    Upload Timetable
+
+                </button>
+
+            </form>
+
+        </div>
+                <!-- Timetable List -->
+
+        <div class="notice-list">
+
+            <h2>Uploaded Timetables</h2>
+
+            {% if timetable %}
+
+                {% for item in timetable %}
+
+                <div class="notice-card">
+
+                    <div class="notice-content">
+
+                        <h3>{{ item.title }}</h3>
+
+                        <p>
+
+                            <strong>Department:</strong>
+                            {{ item.department }}
+
+                            <br>
+
+                            <strong>Semester:</strong>
+                            {{ item.semester }}
+
+                            <br>
+
+                            <strong>Uploaded By:</strong>
+                            {{ item.uploaded_by }}
+
+                            <br>
+
+                            <strong>Date:</strong>
+                            {{ item.uploaded_at }}
+
+                        </p>
+
+                    </div>
+
+                    <div class="notice-actions">
+
+                        <a href="{{ url_for('static', filename='uploads/timetable/' + item.file_name) }}"
+                           target="_blank"
+                           class="submit-btn">
+
+                            <i class="fas fa-eye"></i>
+
+                            View
+
+                        </a>
+
+                        <a href="/admin/delete_timetable/{{ item.id }}"
+                           class="delete-btn"
+                           onclick="return confirm('Delete this timetable?')">
+
+                            <i class="fas fa-trash"></i>
+
+                            Delete
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="no-data">
+
+                    <p>No Timetable Uploaded Yet.</p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+</body>
+
+</html>

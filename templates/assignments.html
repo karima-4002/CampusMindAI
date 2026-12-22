@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assignments | CampusMind AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/assignments.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo-box">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+
+            <h2>CampusMind AI</h2>
+
+            <p>Smart University Assistant</p>
+
+        </div>
+
+        <ul>
+
+            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+
+            <li><a href="/chatbot"><i class="fas fa-robot"></i> AI Assistant</a></li>
+
+            <li><a href="/timetable"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+
+            <li><a href="/notices"><i class="fas fa-bullhorn"></i> Notice Board</a></li>
+
+            <li><a href="/complaint"><i class="fas fa-file-signature"></i> Complaint</a></li>
+
+            <li><a href="/notes"><i class="fas fa-book"></i> Notes</a></li>
+
+            <li class="active">
+                <a href="/assignments">
+                    <i class="fas fa-folder-open"></i> Assignments
+                </a>
+            </li>
+
+            <li><a href="/profile"><i class="fas fa-user"></i> Profile</a></li>
+
+            <li><a href="/settings"><i class="fas fa-cog"></i> Settings</a></li>
+
+            <li><a href="/"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>📝 My Assignments</h1>
+
+            <a href="/dashboard" class="back-btn">
+                ← Dashboard
+            </a>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search assignments...">
+
+            <button>
+                <i class="fas fa-search"></i>
+            </button>
+
+        </div>
+
+        <!-- Assignment Grid -->
+
+        <div class="assignment-grid">
+            {% for assignment in assignments %}
+
+<div class="assignment-card">
+
+    <span class="status pending">
+        Assignment
+    </span>
+
+    <h3>{{ assignment.subject }}</h3>
+
+    <p>
+
+        <strong>Title:</strong>
+        {{ assignment.title }}
+
+    </p>
+
+    <p>
+
+        <strong>Semester:</strong>
+        {{ assignment.semester }}
+
+    </p>
+
+    <p>
+
+        <strong>Uploaded By:</strong>
+        {{ assignment.uploaded_by }}
+
+    </p>
+
+    <p>
+
+        <strong>Uploaded At:</strong>
+        {{ assignment.uploaded_at }}
+
+    </p>
+
+    <div class="buttons">
+
+        <!-- Download -->
+
+        <a href="{{ url_for('static', filename='uploads/assignments/' + assignment.file_name) }}"
+           class="download-btn"
+           target="_blank">
+
+            <i class="fas fa-download"></i>
+
+            Download
+
+        </a>
+
+        <!-- Upload Assignment -->
+
+        <form
+            action="/submit_assignment"
+            method="POST"
+            enctype="multipart/form-data">
+
+            <input
+                type="hidden"
+                name="assignment_id"
+                value="{{ assignment.id }}">
+
+            <input
+                type="file"
+                name="file"
+                required>
+
+            <button
+                type="submit"
+                class="upload-btn">
+
+                <i class="fas fa-upload"></i>
+
+                Submit
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endfor %}
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function () {
+
+    let filter = searchInput.value.toLowerCase();
+
+    let cards = document.querySelectorAll(".assignment-card");
+
+    cards.forEach(function(card){
+
+        let title = card.querySelector("h3").innerText.toLowerCase();
+
+        if(title.includes(filter)){
+
+            card.style.display = "block";
+
+        }else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

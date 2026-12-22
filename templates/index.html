@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusMind AI | Smart University Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo-area">
+
+        <img src="{{ url_for('static', filename='images/logo.png.png') }}" class="logo">
+
+        <div>
+
+            <h2>Superior University</h2>
+
+            <p>CampusMind AI</p>
+
+        </div>
+
+    </div>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        <a href="#about">About</a>
+
+        <a href="#features">Features</a>
+
+        <a href="#contact">Contact</a>
+
+        <a href="/login" class="login-btn">Login</a>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <div class="overlay">
+
+        <div class="hero-content">
+
+            <h1>
+
+                Welcome To
+
+                <span>CampusMind AI</span>
+
+            </h1>
+
+            <h3>
+
+                Smart University Assistant
+
+            </h3>
+
+            <p>
+
+                One Platform For Students, Faculty And Smart Campus Services.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/login">
+
+                    <button class="btn1">
+
+                        Login
+
+                    </button>
+
+                </a>
+
+                <a href="/register">
+
+                    <button class="btn2">
+
+                        Register
+
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="features" class="features">
+
+<h1>
+
+Why Choose CampusMind AI ?
+
+</h1>
+
+<div class="feature-grid">
+
+<div class="card">
+
+<h2>🤖 AI Assistant</h2>
+
+<p>
+
+Ask Anything About University.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>📅 Timetable</h2>
+
+<p>
+
+Manage Weekly Schedule Easily.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>📢 Notice Board</h2>
+
+<p>
+
+Latest University Announcements.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>📝 Complaint System</h2>
+
+<p>
+
+Submit Online Complaints.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>📚 Notes</h2>
+
+<p>
+
+Download Lecture Notes.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>📂 Assignments</h2>
+
+<p>
+
+Track Assignments Easily.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!-- ================= ABOUT SECTION ================= -->
+
+<section id="about" class="about">
+
+    <div class="about-left">
+
+        <img src="{{ url_for('static', filename='images/university.jpg') }}" alt="Superior University">
+
+    </div>
+
+    <div class="about-right">
+
+        <h4>ABOUT CAMPUSMIND AI</h4>
+
+        <h2>Smart University Assistant</h2>
+
+        <p>
+
+            CampusMind AI is an intelligent university portal specially designed
+            for students, teachers and university administration. It provides
+            AI assistance, notices, timetable, assignments, complaints and many
+            other smart services on one platform.
+
+        </p>
+
+        <p>
+
+            Our goal is to make university life easier, faster and smarter
+            through Artificial Intelligence.
+
+        </p>
+
+        <a href="/register">
+
+            <button class="about-btn">
+
+                Get Started
+
+            </button>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="statistics">
+
+    <div class="stat-card">
+
+        <h1>5000+</h1>
+
+        <p>Students</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h1>100+</h1>
+
+        <p>Teachers</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h1>50+</h1>
+
+        <p>Departments</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h1>24/7</h1>
+
+        <p>AI Support</p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="contact">
+
+    <h1>Contact Us</h1>
+
+    <p>
+
+        We'd love to hear from you.
+
+    </p>
+
+    <div class="contact-box">
+
+        <div class="contact-card">
+
+            <h3>📍 Address</h3>
+
+            <p>
+
+                Superior University, Lahore, Pakistan
+
+            </p>
+
+        </div>
+
+        <div class="contact-card">
+
+            <h3>📞 Phone</h3>
+
+            <p>
+
+                +92-XXX-XXXXXXX
+
+            </p>
+
+        </div>
+
+        <div class="contact-card">
+
+            <h3>📧 Email</h3>
+
+            <p>
+
+                info@campusmindai.com
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h2>CampusMind AI</h2>
+
+            <p>
+
+                Smart University Assistant
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <ul>
+
+                <li><a href="/">Home</a></li>
+
+                <li><a href="/login">Login</a></li>
+
+                <li><a href="/register">Register</a></li>
+
+            </ul>
+
+        </div>
+
+        <div>
+
+            <h3>Modules</h3>
+
+            <ul>
+
+                <li>AI Assistant</li>
+
+                <li>Timetable</li>
+
+                <li>Complaint</li>
+
+                <li>Notice Board</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+
+        © 2026 CampusMind AI | Smart University Assistant | All Rights Reserved.
+
+    </p>
+
+</footer>
+
+</body>
+
+</html>

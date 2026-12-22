@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submitted Assignments | CampusMind AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>CampusMind AI</h2>
+
+            <p>Administrator Panel</p>
+
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="/admin_dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/manage_students">
+                    <i class="fas fa-users"></i>
+                    Students
+                </a>
+            </li>
+
+            <li>
+                <a href="/manage_notes">
+                    <i class="fas fa-book"></i>
+                    Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="/manage_assignments">
+                    <i class="fas fa-folder-open"></i>
+                    Assignments
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="/submitted_assignments">
+                    <i class="fas fa-upload"></i>
+                    Submitted Assignments
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin_logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <h1>Submitted Assignments</h1>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Student Name</th>
+
+                    <th>Student ID</th>
+
+                    <th>File</th>
+
+                    <th>Submitted At</th>
+
+                    <th>Download</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+                {% for submission in submissions %}
+
+<tr>
+
+    <td>{{ submission.student_name }}</td>
+
+    <td>{{ submission.student_id }}</td>
+
+    <td>{{ submission.file_name }}</td>
+
+    <td>{{ submission.submitted_at }}</td>
+
+    <td>
+
+        <a href="{{ url_for('static', filename='uploads/submissions/' + submission.file_name) }}"
+           class="download-btn"
+           target="_blank">
+
+            <i class="fas fa-download"></i>
+            Download
+
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+            </tbody>
+
+        </table>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

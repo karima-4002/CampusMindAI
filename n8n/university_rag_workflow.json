@@ -1,0 +1,45 @@
+{
+  "name": "Smart University Assistant - RAG Event Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "smart-university-rag",
+        "responseMode": "onReceived"
+      },
+      "name": "RAG Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json[\"event\"]}}",
+              "value2": "rag.unanswered_question"
+            }
+          ]
+        }
+      },
+      "name": "Route Unanswered Questions",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [520, 300]
+    }
+  ],
+  "connections": {
+    "RAG Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Route Unanswered Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

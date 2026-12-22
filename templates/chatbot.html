@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assistant | CampusMind AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="chat-sidebar">
+
+        <div class="chat-logo">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}">
+
+            <h2>CampusMind AI</h2>
+
+            <p>AI Assistant</p>
+
+        </div>
+
+        <div class="chat-history">
+
+            <h3>Chat History</h3>
+
+            <ul>
+
+                <li>📌 Admission query</li>
+
+                <li>📌 Timetable question</li>
+
+                <li>📌 Assignment help</li>
+
+                <li>📌 Exam date</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN CHAT AREA -->
+
+    <div class="chat-main">
+
+        <!-- TOP BAR -->
+
+        <div class="chat-topbar">
+
+            <h2>🤖 CampusMind AI Assistant</h2>
+
+            <a href="/dashboard">⬅ Back</a>
+
+        </div>
+<!-- CHAT BOX -->
+
+<div class="chat-box" id="chatBox">
+
+    <div class="message ai">
+
+        <p>
+            👋 Hello! I am <b>CampusMind AI</b>.
+            Ask me anything about your studies,
+            assignments, programming, university or AI.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- INPUT AREA -->
+
+<div class="chat-input">
+
+    <div class="input-box">
+
+        <input
+            type="text"
+            id="message"
+            placeholder="Ask CampusMind AI..."
+            autocomplete="off">
+
+    </div>
+
+    <div class="chat-actions">
+
+        <button class="send-btn" onclick="sendMessage()">
+
+            <i class="fas fa-paper-plane"></i>
+
+        </button>
+
+    </div>
+
+</div>
+        
+        
+
+        
+
+            
+                   
+
+    
+
+    
+
+
+<script>
+
+async function sendMessage() {
+
+    const input = document.getElementById("message");
+    const chatBox = document.getElementById("chatBox");
+
+    const message = input.value.trim();
+
+    if(message === ""){
+        return;
+    }
+
+    // User Message
+    chatBox.innerHTML += `
+        <div class="message user">
+            <p>${message}</p>
+        </div>
+    `;
+
+    input.value="";
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Loading Message
+
+    chatBox.innerHTML += `
+        <div class="message ai" id="loading">
+            <p>⏳ Thinking...</p>
+        </div>
+    `;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Send to Flask
+
+    const formData = new FormData();
+    formData.append("message", message);
+
+    const response = await fetch("/ask_ai",{
+        method:"POST",
+        body:formData
+    });
+
+    const data = await response.json();
+
+    document.getElementById("loading").remove();
+
+    chatBox.innerHTML += `
+        <div class="message ai">
+            <p>${data.response}</p>
+        </div>
+    `;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+}
+
+// Enter Key
+
+document
+.getElementById("message")
+.addEventListener("keypress",function(e){
+
+    if(e.key==="Enter"){
+        e.preventDefault();
+        sendMessage();
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
