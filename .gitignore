@@ -26,3 +26,4 @@ jmeter-report/
 api.log
 release/
 .DS_Store
+data/wal/
