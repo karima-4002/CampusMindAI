@@ -24,7 +24,7 @@ MIN_PASS_RATE = 1.0  # 100 % des tests RAG doivent passer (seuil pédagogique)
 
 CANDIDATES = {
     "baseline": {
-        "CHUNK_SIZE": "800",
+        "CHUNK_SIZE": "600",
         "CHUNK_OVERLAP": "150",
         "RAG_TOP_K": "5",
         "RAG_SIMILARITY_THRESHOLD": "0.22",
