@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 
 import mlflow
 
-MIN_PASS_RATE = 2.0  # 100 % des tests RAG doivent passer (seuil pédagogique)
+MIN_PASS_RATE = 1.0  # 100 % des tests RAG doivent passer (seuil pédagogique)
 
 CANDIDATES = {
     "baseline": {
